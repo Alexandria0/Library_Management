@@ -24,18 +24,17 @@ public class Member {
     public ArrayList<Book> getBorrowedBooks(){
         return new ArrayList<>(borrowedBooks);
     }
-    public void borrowBooks(Book book){
-        if(!book.isBorrowed()){
+
+    public void borrowBook(Book book) {
+        if (book.borrowBook(this)) {
             borrowedBooks.add(book);
-            book.borrowBook();
-        } else {
-            System.out.println("Cartea nu este disponibila!");
         }
     }
-    public void returnBook(Book book){
-        if(borrowedBooks.contains(book)){
-            borrowedBooks.remove(book);
-            book.returnBook();
+    public void returnBook(Book book) {
+        if (borrowedBooks.contains(book)) {
+            if (book.returnBook(this)) {
+                borrowedBooks.remove(book);
+            }
         } else {
             System.out.println("Acest membru nu a imprumutat aceasta carte!");
         }

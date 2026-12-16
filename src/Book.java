@@ -5,6 +5,7 @@ public class Book {
     private String author;
     private int year_publication;
     private boolean borrowed;
+    private Member borrowedBy;
 
     public Book(int id, String title, String author, int year_publication, boolean borrowed){
         this.id = id;
@@ -12,13 +13,15 @@ public class Book {
         this.author = author;
         this.year_publication = year_publication;
         this.borrowed = borrowed;
+        this.borrowedBy = null;
     }
-    public Book(int id, String title, String author, int year_publication){
+    public Book(int id, String title, String author, int year_publication) {
         this.id = id;
         this.title = title;
         this.author = author;
         this.year_publication = year_publication;
         this.borrowed = false;
+        this.borrowedBy = null;
     }
     public int getId(){
         return this.id;
@@ -35,8 +38,8 @@ public class Book {
     public boolean isBorrowed(){
         return this.borrowed;
     }
-    public void setId(int id){
-        this.id = id;
+    public Member getBorrowedBy() {
+        return borrowedBy;
     }
     public void setTitle(String title){
         this.title = title;
@@ -47,21 +50,35 @@ public class Book {
     public void setYear_publication(int year_publication){
         this.year_publication = year_publication;
     }
-    public void borrowBook(){
-        if(this.borrowed){
+
+    public boolean borrowBook(Member member) {
+        if (this.borrowed) {
             System.out.println("Cartea este deja imprumutata!");
-        } else {
-            this.borrowed = true;
-            System.out.println("Cartea a fost imprumutata");
+            return false;
         }
+
+        this.borrowed = true;
+        this.borrowedBy = member;
+
+        System.out.println("Cartea a fost imprumutata!");
+        return true;
     }
-    public void returnBook(){
-        if(!this.borrowed){
-            System.out.println("Cartea nu este imprumutata");
-        } else {
-            this.borrowed = false;
-            System.out.println("Cartea a fost returnata!");
+    public boolean returnBook(Member member) {
+        if (!this.borrowed) {
+            System.out.println("Cartea nu este imprumutata!");
+            return false;
         }
+
+        if (this.borrowedBy != member) {
+            System.out.println("Aceasta carte apartine altui imprumut!");
+            return false;
+        }
+
+        this.borrowed = false;
+        this.borrowedBy = null;
+
+        System.out.println("Cartea a fost returnata!");
+        return true;
     }
     @Override
     public String toString(){
